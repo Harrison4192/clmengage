@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">marketengage logo</title>
+  <desc id="desc">A navy hexagon connecting one exposure node to three activity nodes.</desc>
+  <path d="M256 20 456 136v240L256 492 56 376V136Z" fill="#12324A"/>
+  <path d="M256 44 434 147v218L256 468 78 365V147Z" fill="#EEF7FF"/>
+  <polygon points="208,215 220,235 326,169 314,149" fill="#12324A"/>
+  <rect x="212" y="248" width="122" height="16" rx="8" fill="#12324A"/>
+  <polygon points="208,297 220,277 326,343 314,363" fill="#12324A"/>
+  <circle cx="176" cy="256" r="54" fill="#2F6F9F"/>
+  <circle cx="176" cy="256" r="24" fill="#FFFFFF"/>
+  <circle cx="340" cy="154" r="30" fill="#2A9D8F"/>
+  <circle cx="356" cy="256" r="30" fill="#E76F51"/>
+  <circle cx="340" cy="358" r="30" fill="#2A9D8F"/>
+</svg>

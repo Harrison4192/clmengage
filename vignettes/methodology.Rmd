@@ -1,0 +1,88 @@
+---
+title: "Methodology and metric definitions"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Methodology and metric definitions}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+## Matching rule
+
+For analysis unit \(i\), channel \(a\), and window length \(w\), an activity
+record is eligible only when all three conditions hold:
+
+1. the activity product equals the exposure product;
+2. the activity entity equals the exposed entity; and
+3. the activity date is inside the before or after interval.
+
+The before interval is \([d_i-w, d_i-1]\), and the after interval is
+\([d_i+1, d_i+w]\). The exposure date \(d_i\) is excluded.
+
+## Core metrics
+
+Let \(B_i\) and \(A_i\) be activity counts before and after analysis unit
+\(i\), and let \(N\) be the number of units in a table group.
+
+The mean activity change per analysis unit is
+
+\[
+\Delta_{activity} = \frac{1}{N}\sum_{i=1}^{N}(A_i-B_i).
+\]
+
+The package also reports this value per 100 units:
+
+\[
+\Delta_{activity,100} = 100\Delta_{activity}.
+\]
+
+Reach is based on whether at least one activity occurred. The reach difference
+in percentage points is
+
+\[
+\Delta_{reach,pp} = 100\left(
+\frac{1}{N}\sum_{i=1}^{N}I(A_i>0) -
+\frac{1}{N}\sum_{i=1}^{N}I(B_i>0)
+\right).
+\]
+
+`activity_p_value` is from a paired Wilcoxon signed-rank test of \(A_i\) and
+\(B_i\). `reach_p_value` is from the exact two-sided binomial form of McNemar's
+test, using units whose before/after reach status differs.
+
+## Analysis units and filters
+
+The primary overall, message, threshold, and segment modules use a content-item
+row as the analysis unit. Primary analyses require a non-missing duration at or
+above the configured threshold. The threshold check retains every non-missing
+duration and compares the rows below and at/above the threshold.
+
+The content-count module uses one interaction as the analysis unit and counts
+only content items that pass the primary threshold. Its summary includes
+`units` within each content-count bin.
+
+The duration module uses one content pack within one interaction as its analysis
+unit. It sums the duration of all non-missing rows in that interaction and pack and
+does not apply the primary threshold before summation. Duration bins are
+empirical quantile bins; their `units` counts should be reviewed whenever bin
+results are interpreted.
+
+The message-pair module uses every unique two-message pair within an interaction.
+Missing messages, self-pairs, and interactions with fewer than two unique eligible
+messages are excluded.
+
+Missing segment or group identifiers are filtered before grouped aggregation;
+they are never converted into an analytical "missing" category.
+
+## Interpretation
+
+Direction comes from the sign of the activity or reach difference. Magnitude
+comes from the absolute difference and its denominator. Statistical evidence
+comes from the paired p-values. Activity and reach should be read together:
+activity amount can change without changing the number of reached units, and
+reach can change while the average number of events stays similar. None of
+these metrics alone identifies a causal effect of marketing exposure.

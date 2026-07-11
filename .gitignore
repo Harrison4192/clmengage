@@ -1,0 +1,10 @@
+inst/doc
+.Rproj.user
+.Rhistory
+.RData
+.httr-oauth
+.DS_Store
+.quarto
+.playwright-cli/
+README.html
+docs/

@@ -1,0 +1,66 @@
+url: https://harrison4192.github.io/marketengage/
+
+template:
+  bootstrap: 5
+  bootswatch: flatly
+
+home:
+  title: Modular marketing exposure analysis in R
+  description: >
+    Product-aware pre/post analysis of marketing exposure and omnichannel activity,
+    with synthetic examples and reusable analysis units.
+
+navbar:
+  structure:
+    left: [intro, methodology, reference, news]
+    right: [search, github]
+  components:
+    intro:
+      text: Workflow
+      href: articles/marketengage-workflow.html
+    methodology:
+      text: Methodology
+      href: articles/methodology.html
+    github:
+      icon: fab fa-github
+      href: https://github.com/Harrison4192/marketengage
+      aria-label: GitHub repository
+
+reference:
+  - title: Complete workflow
+    contents:
+      - marketing_config
+      - derive_analysis_period
+      - run_marketing_analysis
+      - write_marketing_results
+  - title: Input schemas and synthetic data
+    contents:
+      - normalize_schema
+      - prepare_exposure_data
+      - prepare_activity_data
+      - simulate_marketing_project
+  - title: Analysis units and windows
+    contents:
+      - build_content_units
+      - build_interaction_units
+      - build_content_pack_units
+      - build_message_pair_units
+      - empirical_bins
+      - match_activity_windows
+      - summarize_pre_post
+  - title: Analysis modules
+    contents:
+      - analyze_overall
+      - analyze_messages
+      - analyze_pack_duration
+      - analyze_message_pairs
+      - analyze_content_counts
+      - analyze_duration_threshold
+      - analyze_segments
+
+articles:
+  - title: Guides
+    navbar: ~
+    contents:
+      - marketengage-workflow
+      - methodology

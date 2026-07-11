@@ -1,0 +1,38 @@
+Package: marketengage
+Title: Modular Pre/Post Analysis of Marketing Exposure and Omnichannel Activity
+Version: 0.0.0.9000
+Authors@R:
+    person("Harrison", "Tietze", role = c("aut", "cre"),
+           email = "harrison4192@users.noreply.github.com")
+Description: Builds reproducible, product-aware pre/post analyses that relate
+    marketing exposure to activity in other channels. The package validates and
+    normalizes input schemas, derives analysis periods with complete observation
+    windows, constructs content-item, interaction, and content-pack analysis
+    units, calculates paired reach and activity metrics, and provides modular
+    analyses for messages, duration, message combinations, content counts,
+    thresholds, and audience segments.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Depends:
+    R (>= 4.2.0)
+Imports:
+    dplyr (>= 1.1.0),
+    lubridate,
+    purrr,
+    rlang,
+    stats,
+    tibble,
+    tidyr,
+    utils
+Suggests:
+    knitr,
+    pkgdown,
+    rmarkdown,
+    testthat (>= 3.0.0),
+    withr
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+URL: https://harrison4192.github.io/marketengage/, https://github.com/Harrison4192/marketengage
+BugReports: https://github.com/Harrison4192/marketengage/issues

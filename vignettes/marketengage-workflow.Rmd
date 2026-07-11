@@ -1,0 +1,106 @@
+---
+title: "A modular marketing exposure analysis workflow"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{A modular marketing exposure analysis workflow}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(marketengage)
+```
+
+## Analysis question
+
+The workflow compares activity in other channels before and after an entity is
+exposed to marketing. It measures two distinct outcomes:
+
+- **activity amount**, the number of activity events per analysis unit; and
+- **reach**, the proportion of analysis units associated with at least one
+  activity event.
+
+The workflow is descriptive and paired. Its p-values assess whether the
+observed before/after differences are difficult to explain by random variation
+under the corresponding test assumptions; they do not establish causality.
+
+## Generate fictional data
+
+All examples use generated records with fictional products and identifiers.
+
+```{r data}
+synthetic <- simulate_marketing_project(n_entities = 60, seed = 100)
+str(synthetic, max.level = 1)
+```
+
+## Run the complete methodology
+
+The configuration controls time windows, the primary display-duration
+threshold, and optional exposure dates. If dates are omitted, the package finds
+the largest exposure period that has complete activity coverage for the longest
+window.
+
+```{r run}
+config <- marketing_config(
+  windows = c(`2 weeks` = 14, `1 month` = 30, `2 months` = 60),
+  duration_threshold = 60
+)
+
+result <- run_marketing_analysis(
+  exposure = synthetic$exposure,
+  activity = synthetic$activity,
+  config = config
+)
+
+result
+result$metadata
+result$denominators
+```
+
+Each result is an ordinary tibble. This makes reporting independent of the
+analysis engine: Quarto, Shiny, Excel writers, databases, or plotting packages
+can consume the same tables.
+
+```{r inspect}
+head(result$overall)
+head(result$message)
+head(result$message_pair)
+```
+
+## Compose a custom analysis
+
+The high-level runner is only a convenience. The same workflow can be assembled
+from exported modules. This example narrows the analysis to interaction-level
+content count.
+
+```{r modular}
+exposure <- prepare_exposure_data(synthetic$exposure)
+activity <- prepare_activity_data(synthetic$activity)
+period <- derive_analysis_period(exposure, activity, config)
+
+interactions <- build_interaction_units(
+  exposure,
+  period,
+  duration_threshold = config$duration_threshold
+)
+
+paired_interactions <- match_activity_windows(
+  interactions,
+  activity,
+  windows = config$windows
+)
+
+content_count <- analyze_content_counts(paired_interactions)
+head(content_count$by_bin)
+head(content_count$correlation)
+```
+
+## Export tables
+
+```{r export, eval = FALSE}
+write_marketing_results(result, "outputs")
+```
+
+The export writes only result tables. Source data and local paths are not
+embedded in the package or website.

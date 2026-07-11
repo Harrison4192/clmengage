@@ -1,0 +1,61 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Edit this file and knit it. -->
+
+# marketengage
+
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/Harrison4192/marketengage/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Harrison4192/marketengage/actions/workflows/R-CMD-check.yaml)
+[![pkgdown](https://github.com/Harrison4192/marketengage/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/Harrison4192/marketengage/actions/workflows/pkgdown.yaml)
+<!-- badges: end -->
+
+`marketengage` is a modular R package for studying whether engagement and reach in
+other channels differ before and after marketing exposure. It keeps product matching,
+time-window construction, analysis-unit definitions, missing-value handling,
+and statistical summaries explicit and reusable.
+
+The package supports:
+
+- symmetric 14-, 30-, 60-, or custom-day windows;
+- strict same-product and same-entity activity matching;
+- content-item, interaction, and content-pack analysis units;
+- overall, message, message-pair, duration, content-count, threshold, and
+  segment analyses;
+- paired activity and reach tests;
+- dynamic analysis periods with complete activity coverage; and
+- deterministic fictional data for examples, testing, and training.
+
+## Installation
+
+```r
+# install.packages("pak")
+pak::pak("Harrison4192/marketengage")
+```
+
+## Example
+
+```{r example}
+library(marketengage)
+
+synthetic <- simulate_marketing_project(n_entities = 40, seed = 42)
+
+result <- run_marketing_analysis(
+  exposure = synthetic$exposure,
+  activity = synthetic$activity,
+  config = marketing_config(
+    windows = c(`2 weeks` = 14, `1 month` = 30, `2 months` = 60),
+    duration_threshold = 60
+  )
+)
+
+result
+head(result$overall)
+head(result$message_pair)
+```
+
+Use the high-level runner for the complete methodology or compose the exported
+unit builders, window matcher, and analysis modules for a narrower study. See
+the [workflow article](https://harrison4192.github.io/marketengage/articles/marketengage-workflow.html)
+and [methodology reference](https://harrison4192.github.io/marketengage/articles/methodology.html).
